@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Converter — محوّل الملفات</title>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +24,7 @@ body{font-family:'IBM Plex Sans Arabic',sans-serif;background:var(--bg);color:va
 .orb2{width:400px;height:400px;background:var(--accent2);bottom:-140px;left:-100px;animation-delay:-5s;}
 .orb3{width:280px;height:280px;background:var(--accent3);top:38%;left:46%;animation-delay:-9s;}
 @keyframes floatOrb{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+@keyframes spin{to{transform:rotate(360deg);}}
 .grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(67,97,238,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(67,97,238,0.03) 1px,transparent 1px);background-size:36px 36px;}
 
 /* HEADER */
@@ -69,13 +70,13 @@ h1 .grad{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit
 @keyframes mascotFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
 
 /* TABS */
-.tabs-wrap{position:relative;z-index:100;display:flex;justify-content:center;padding:0 16px 28px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+.tabs-wrap{position:relative;z-index:10;display:flex;justify-content:center;padding:0 16px 28px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
 .tabs-wrap::-webkit-scrollbar{display:none;}
-.tabs{display:flex;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:5px;box-shadow:var(--cs);pointer-events: auto;}
-.tab{display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:12px;border:none;background:transparent;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+.tabs{display:flex;gap:4px;background:var(--white);border:1px solid var(--border);border-radius:18px;padding:5px;box-shadow:var(--cs);}
+.tab{display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:12px;border:none;background:transparent;color:var(--muted);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);}
 .tab:hover{color:var(--accent);background:var(--soft);}
 .tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;box-shadow:0 6px 18px rgba(67,97,238,0.35);transform:translateY(-2px);}
-.tab-svg{width:18px;height:18px;flex-shrink:0;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);pointer-events:none;}
+.tab-svg{width:18px;height:18px;flex-shrink:0;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);}
 .tab:hover .tab-svg,.tab.active .tab-svg{transform:scale(1.25) rotate(-8deg);}
 .tab.active svg path,.tab.active svg rect,.tab.active svg circle,.tab.active svg polyline,.tab.active svg line,.tab.active svg ellipse{stroke:white;}
 
@@ -185,7 +186,7 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
 <div class="grid-bg"></div>
 
 <header>
-  <div class="badge"><div class="badge-dot"></div>Converter Pro</div>
+  <div class="badge"><div class="badge-dot"></div>CV</div>
   <h1>Convert<span class="grad">er</span></h1>
   <p class="tagline">حوّل أي ملف بلحظة — صور · نصوص · بيانات · روابط · أكواد · ألوان</p>
   <div class="stats-row">
@@ -197,55 +198,103 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
 <!-- MASCOT -->
 <div class="mascot-wrap">
   <div class="mascot-scene" id="mascotScene">
+    <!-- Body (fixed) — Hello Kitty accurate -->
     <div class="mascot-body">
       <svg class="m-body-svg" viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Dress — pink with hearts -->
         <ellipse cx="50" cy="55" rx="32" ry="30" fill="#FF6EB4" stroke="#1a1a1a" stroke-width="2.5"/>
+        <!-- Heart patterns on dress -->
         <ellipse cx="35" cy="55" rx="7" ry="6" fill="#FFB7D5" opacity="0.7"/>
         <ellipse cx="50" cy="62" rx="7" ry="6" fill="#FFB7D5" opacity="0.7"/>
         <ellipse cx="65" cy="55" rx="7" ry="6" fill="#FFB7D5" opacity="0.7"/>
         <ellipse cx="42" cy="70" rx="6" ry="5" fill="#FFB7D5" opacity="0.7"/>
         <ellipse cx="58" cy="70" rx="6" ry="5" fill="#FFB7D5" opacity="0.7"/>
+        <!-- Collar bow small -->
         <ellipse cx="50" cy="30" rx="8" ry="5" fill="#FF3D8F" stroke="#1a1a1a" stroke-width="1.5"/>
         <ellipse cx="42" cy="29" rx="5" ry="3.5" fill="#FF3D8F" stroke="#1a1a1a" stroke-width="1.2"/>
         <ellipse cx="58" cy="29" rx="5" ry="3.5" fill="#FF3D8F" stroke="#1a1a1a" stroke-width="1.2"/>
         <circle cx="50" cy="30" r="3" fill="#FF6EB4"/>
+        <!-- Left arm/paw -->
         <ellipse cx="18" cy="45" rx="12" ry="16" fill="white" stroke="#1a1a1a" stroke-width="2.2"/>
+        <!-- Right arm/paw (slightly behind) -->
         <ellipse cx="82" cy="48" rx="11" ry="14" fill="white" stroke="#1a1a1a" stroke-width="2.2"/>
+        <!-- Left foot -->
         <ellipse cx="36" cy="86" rx="14" ry="7" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- Right foot -->
         <ellipse cx="64" cy="86" rx="14" ry="7" fill="white" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- Leg divider -->
         <line x1="50" y1="72" x2="50" y2="86" stroke="#1a1a1a" stroke-width="1.5"/>
       </svg>
     </div>
+
+    <!-- Head (follows cursor) — Hello Kitty accurate -->
     <div class="mascot-head" id="mascotHead">
       <svg class="m-head-svg" viewBox="0 0 110 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Left ear -->
         <ellipse cx="24" cy="24" rx="18" ry="18" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+        <!-- Right ear -->
         <ellipse cx="86" cy="24" rx="18" ry="18" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+
+        <!-- Big Bow on right ear — signature HK -->
         <ellipse cx="86" cy="18" rx="13" ry="9" fill="#FF3D8F" stroke="#1a1a1a" stroke-width="2"/>
         <ellipse cx="73" cy="15" rx="9" ry="7" fill="#FF3D8F" stroke="#1a1a1a" stroke-width="2"/>
         <ellipse cx="99" cy="15" rx="9" ry="7" fill="#FF3D8F" stroke="#1a1a1a" stroke-width="2"/>
         <circle cx="86" cy="18" r="5" fill="#FF6EB4" stroke="#1a1a1a" stroke-width="1.5"/>
+
+        <!-- Main head -->
         <ellipse cx="55" cy="62" rx="42" ry="44" fill="white" stroke="#1a1a1a" stroke-width="3"/>
+
+        <!-- Eye whites — large ovals -->
         <ellipse cx="36" cy="58" rx="10" ry="11" fill="white"/>
         <ellipse cx="74" cy="58" rx="10" ry="11" fill="white"/>
+
+        <!-- Pupils (tracked by JS) -->
         <circle id="pupilL" cx="36" cy="58" r="6.5" fill="#111"/>
         <circle id="pupilR" cx="74" cy="58" r="6.5" fill="#111"/>
+
+        <!-- Shine dots -->
         <circle id="shineL" cx="38.5" cy="55.5" r="2.2" fill="white"/>
         <circle id="shineR" cx="76.5" cy="55.5" r="2.2" fill="white"/>
+
+        <!-- Nose — yellow oval (HK signature) -->
         <ellipse cx="55" cy="73" rx="5" ry="4" fill="#FFD700" stroke="#1a1a1a" stroke-width="1.5"/>
+
+        <!-- Whiskers left -->
         <line x1="4"  y1="62" x2="34" y2="68" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
         <line x1="4"  y1="72" x2="34" y2="73" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
         <line x1="4"  y1="82" x2="34" y2="78" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- Whiskers right -->
         <line x1="106" y1="62" x2="76" y2="68" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
         <line x1="106" y1="72" x2="76" y2="73" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
         <line x1="106" y1="82" x2="76" y2="78" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>
+
+        <!-- Mouth -->
         <path id="mouthPath" d="M44 82 Q55 90 66 82" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+
+        <!-- Head shine -->
         <ellipse cx="38" cy="40" rx="11" ry="6" fill="white" opacity="0.3"/>
       </svg>
     </div>
   </div>
 </div>
 
-<!-- TABS -->
+<!-- API KEY SECTION -->
+<div style="position:relative;z-index:10;max-width:500px;margin:0 auto 24px;padding:0 16px;">
+  <div style="background:white;border:1px solid var(--border);border-radius:18px;padding:20px 24px;box-shadow:var(--cs);">
+    <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px;">🔑 مفتاح Claude API</div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <input type="password" id="apiKeyInput" placeholder="أدخل مفتاح API هنا..." style="flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;outline:none;direction:ltr;">
+      <button onclick="saveKey()" style="padding:11px 18px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:white;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">حفظ</button>
+    </div>
+    <div style="margin-top:10px;font-size:12px;color:var(--muted);">
+      لا تمتلك مفتاحاً؟
+      <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">احصل على مفتاح التحويل →</a>
+    </div>
+    <div id="keyStatus" style="display:none;margin-top:8px;font-size:12px;color:var(--accent3);font-weight:600;">✓ تم حفظ المفتاح</div>
+  </div>
+</div>
+
+
 <div class="tabs-wrap">
   <div class="tabs">
     <button class="tab active" onclick="switchTab('img',this)">
@@ -316,8 +365,8 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
         <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
         <div><div class="card-title-text">تحويل النصوص</div><div class="card-sub-text">TXT · HTML · Markdown · Base64 · JSON</div></div>
       </div>
-      <div class="ta-wrap show"><textarea id="txt-in" placeholder="أدخل النص هنا..."></textarea></div>
-      <div class="fmt-section">
+      <div class="ta-wrap show" style="margin-top:24px;"><textarea id="txt-in" placeholder="أدخل النص هنا..."></textarea></div>
+      <div class="fmt-section" style="padding-top:0;">
         <div class="fmt-label">تحويل إلى</div>
         <div class="fmt-grid" id="txt-fmts">
           <button class="fmt-btn sel" onclick="selFmt(this)">TXT</button>
@@ -343,23 +392,12 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
         <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
         <div><div class="card-title-text">تحويل البيانات</div><div class="card-sub-text">CSV · JSON · XML · TSV</div></div>
       </div>
-      <div class="ta-wrap show"><textarea id="dat-in" placeholder="أدخل البيانات (مثلاً CSV أو JSON)..." dir="ltr"></textarea></div>
-      <div class="fmt-section">
-        <div class="fmt-label">من صيغة</div>
-        <div class="fmt-grid" id="dat-from">
-          <button class="fmt-btn sel" onclick="selFmt(this)">CSV</button>
-          <button class="fmt-btn" onclick="selFmt(this)">JSON</button>
-          <button class="fmt-btn" onclick="selFmt(this)">TSV</button>
-        </div>
-      </div>
-      <div class="fmt-section">
-        <div class="fmt-label">إلى صيغة</div>
-        <div class="fmt-grid" id="dat-to">
-          <button class="fmt-btn sel" onclick="selFmt(this)">JSON</button>
-          <button class="fmt-btn" onclick="selFmt(this)">CSV</button>
-          <button class="fmt-btn" onclick="selFmt(this)">XML</button>
-          <button class="fmt-btn" onclick="selFmt(this)">TSV</button>
-        </div>
+      <div class="ta-wrap show" style="margin-top:24px;"><textarea id="dat-in" placeholder="الصق بيانات CSV أو JSON هنا..." style="font-family:monospace;direction:ltr;text-align:left;"></textarea></div>
+      <div class="fmt-section" style="padding-top:0;">
+        <div class="fmt-label">من</div>
+        <div class="fmt-grid" id="dat-from"><button class="fmt-btn sel" onclick="selFmt(this)">CSV</button><button class="fmt-btn" onclick="selFmt(this)">JSON</button><button class="fmt-btn" onclick="selFmt(this)">TSV</button></div>
+        <div class="fmt-label" style="margin-top:14px;">إلى</div>
+        <div class="fmt-grid" id="dat-to"><button class="fmt-btn sel" onclick="selFmt(this)">JSON</button><button class="fmt-btn" onclick="selFmt(this)">CSV</button><button class="fmt-btn" onclick="selFmt(this)">XML</button><button class="fmt-btn" onclick="selFmt(this)">TSV</button></div>
       </div>
       <div class="err" id="dat-err"></div>
       <button class="cvt-btn" onclick="cvtDat()">تحويل البيانات ✦</button>
@@ -375,27 +413,23 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
     <div class="card">
       <div class="card-head">
         <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
-        <div><div class="card-title-text">روابط و QR</div><div class="card-sub-text">QR Code · Encode · Decode</div></div>
+        <div><div class="card-title-text">تحويل الروابط</div><div class="card-sub-text">QR Code · Base64 · Encode · Decode</div></div>
       </div>
-      <div class="inp-wrap show"><input type="text" id="url-in" class="field" placeholder="https://example.com"></div>
-      <div class="fmt-section">
-        <div class="fmt-label">الإجراء</div>
+      <div class="inp-wrap show" style="margin-top:24px;"><input type="text" class="field" id="url-in" placeholder="https://example.com أو أي نص"></div>
+      <div class="fmt-section" style="padding-top:0;">
+        <div class="fmt-label">تحويل إلى</div>
         <div class="fmt-grid" id="url-fmts">
           <button class="fmt-btn sel" onclick="selFmt(this)">QR Code</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Base64</button>
           <button class="fmt-btn" onclick="selFmt(this)">URL Encode</button>
           <button class="fmt-btn" onclick="selFmt(this)">URL Decode</button>
-          <button class="fmt-btn" onclick="selFmt(this)">Base64</button>
         </div>
       </div>
       <div class="err" id="url-err"></div>
-      <button class="cvt-btn" onclick="cvtUrl()">توليد / تحويل ✦</button>
+      <button class="cvt-btn" onclick="cvtUrl()">تحويل الرابط ✦</button>
       <div class="res-area" id="url-res">
-        <div class="res-card">
-          <div class="res-lbl">النتيجة</div>
-          <div class="qr-wrap" id="qr-wrap"></div>
-          <div class="res-text" id="url-out" style="display:none"></div>
-        </div>
-        <button class="dl-btn" id="qr-dl" onclick="dlQR()" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تحميل QR Code</button>
+        <div class="res-card"><div class="res-lbl">النتيجة</div><div class="qr-wrap" id="qr-wrap" style="display:none;"></div><div class="res-text" id="url-out" style="display:none;"></div></div>
+        <button class="dl-btn" id="qr-dl" onclick="dlQR()" style="display:none;"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تحميل QR Code</button>
       </div>
     </div>
   </div>
@@ -405,23 +439,55 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
     <div class="card">
       <div class="card-head">
         <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div><div class="card-title-text">تنسيق الأكواد</div><div class="card-sub-text">HTML · CSS · JS · Python</div></div>
+        <div><div class="card-title-text">تحويل الأكواد</div><div class="card-sub-text">10+ لغة برمجية · مدعوم بالذكاء الاصطناعي</div></div>
       </div>
-      <div class="ta-wrap show"><textarea id="cod-in" placeholder="الصق الكود هنا..." dir="ltr"></textarea></div>
-      <div class="fmt-section">
-        <div class="fmt-label">اللغة</div>
-        <div class="fmt-grid" id="cod-fmts">
-          <button class="fmt-btn sel" onclick="selFmt(this)">HTML</button>
-          <button class="fmt-btn" onclick="selFmt(this)">CSS</button>
-          <button class="fmt-btn" onclick="selFmt(this)">JS</button>
+      <div class="ta-wrap show" style="margin-top:24px;"><textarea id="cod-in" placeholder="الصق الكود هنا..." style="font-family:monospace;direction:ltr;text-align:left;min-height:160px;"></textarea></div>
+      <div class="fmt-section" style="padding-top:0;">
+        <div class="fmt-label">من</div>
+        <div class="fmt-grid" id="cod-from">
+          <button class="fmt-btn sel" onclick="selFmt(this)">Python</button>
+          <button class="fmt-btn" onclick="selFmt(this)">JavaScript</button>
+          <button class="fmt-btn" onclick="selFmt(this)">TypeScript</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Java</button>
+          <button class="fmt-btn" onclick="selFmt(this)">C++</button>
+          <button class="fmt-btn" onclick="selFmt(this)">C#</button>
+          <button class="fmt-btn" onclick="selFmt(this)">PHP</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Go</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Rust</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Swift</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Kotlin</button>
+        </div>
+        <div class="fmt-label" style="margin-top:14px;">إلى</div>
+        <div class="fmt-grid" id="cod-to">
           <button class="fmt-btn" onclick="selFmt(this)">Python</button>
-          <button class="fmt-btn" onclick="selFmt(this)">JSON</button>
+          <button class="fmt-btn sel" onclick="selFmt(this)">JavaScript</button>
+          <button class="fmt-btn" onclick="selFmt(this)">TypeScript</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Java</button>
+          <button class="fmt-btn" onclick="selFmt(this)">C++</button>
+          <button class="fmt-btn" onclick="selFmt(this)">C#</button>
+          <button class="fmt-btn" onclick="selFmt(this)">PHP</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Go</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Rust</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Swift</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Kotlin</button>
+        </div>
+        <div class="fmt-label" style="margin-top:14px;">حفظ كـ</div>
+        <div class="fmt-grid" id="cod-save">
+          <button class="fmt-btn sel" onclick="selFmt(this)">نفس اللغة</button>
+          <button class="fmt-btn" onclick="selFmt(this)">TXT</button>
         </div>
       </div>
       <div class="err" id="cod-err"></div>
-      <button class="cvt-btn" onclick="cvtCod()">معالجة الكود ✦</button>
+      <button class="cvt-btn" onclick="cvtCod()">تحويل الكود بالذكاء الاصطناعي ✦</button>
       <div class="res-area" id="cod-res">
-        <div class="res-card"><div class="res-lbl">معاينة</div><div class="res-text" id="cod-out"></div></div>
+        <div class="res-card">
+          <div class="res-lbl">الكود المحوّل</div>
+          <div id="cod-loading" style="display:none;text-align:center;padding:20px;color:var(--muted);">
+            <div style="width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 10px;"></div>
+            جاري التحويل...
+          </div>
+          <div class="res-text" id="cod-out"></div>
+        </div>
         <button class="dl-btn" onclick="dlCod()"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>تحميل الكود</button>
       </div>
     </div>
@@ -432,26 +498,23 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
     <div class="card">
       <div class="card-head">
         <div class="card-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg></div>
-        <div><div class="card-title-text">محوّل الألوان</div><div class="card-sub-text">HEX · RGB · HSL · CMYK</div></div>
+        <div><div class="card-title-text">تحويل الألوان</div><div class="card-sub-text">HEX · RGB · HSL · CMYK</div></div>
       </div>
-      <div class="inp-wrap show"><input type="text" id="clr-in" class="field" placeholder="#4361EE أو rgb(67,97,238)" dir="ltr"></div>
-      <div class="fmt-section">
-        <div class="fmt-label">الصيغة المطلوبة</div>
+      <div class="inp-wrap show" style="margin-top:24px;"><input type="text" class="field" id="clr-in" placeholder="#4361EE أو rgb(67,97,238) أو hsl(231,82%,60%)"></div>
+      <div class="fmt-section" style="padding-top:0;">
+        <div class="fmt-label">عرض بصيغة</div>
         <div class="fmt-grid" id="clr-fmts">
           <button class="fmt-btn sel" onclick="selFmt(this)">الكل</button>
           <button class="fmt-btn" onclick="selFmt(this)">HEX</button>
           <button class="fmt-btn" onclick="selFmt(this)">RGB</button>
           <button class="fmt-btn" onclick="selFmt(this)">HSL</button>
+          <button class="fmt-btn" onclick="selFmt(this)">CMYK</button>
         </div>
       </div>
       <div class="err" id="clr-err"></div>
       <button class="cvt-btn" onclick="cvtClr()">تحويل اللون ✦</button>
       <div class="res-area" id="clr-res">
-        <div class="res-card">
-          <div class="res-lbl">النتيجة</div>
-          <div class="color-swatch" id="clr-swatch"></div>
-          <div class="res-text" id="clr-out"></div>
-        </div>
+        <div class="res-card"><div class="res-lbl">النتيجة</div><div class="color-swatch" id="clr-swatch"></div><div class="res-text" id="clr-out"></div></div>
       </div>
     </div>
   </div>
@@ -460,7 +523,7 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
 
 <footer>
   <div style="margin-bottom:8px;"><a href="https://t.me/SF8_9" target="_blank">تواصل معنا</a></div>
-  Converter · جميع الحقوق محفوظة © 2026
+  Converter · جميع الحقوق محفوظة <span id="secret-trigger" style="cursor:default;user-select:none;">© 2026</span>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -474,6 +537,7 @@ const shineL = document.getElementById('shineL');
 const shineR = document.getElementById('shineR');
 const mouth = document.getElementById('mouthPath');
 
+// Eye centers in SVG coords
 const eyeLC = {x:36, y:58};
 const eyeRC = {x:74, y:58};
 const maxPupil = 3.5;
@@ -483,7 +547,6 @@ let currentHeadX = 0, currentHeadY = 0;
 let raf;
 
 function moveMascot(clientX, clientY) {
-  if(!scene) return;
   const rect = scene.getBoundingClientRect();
   const cx = rect.left + rect.width / 2;
   const cy = rect.top + rect.height / 2;
@@ -491,43 +554,51 @@ function moveMascot(clientX, clientY) {
   const dy = clientY - cy;
   const dist = Math.sqrt(dx*dx + dy*dy);
 
+  // Head tilt — max ±8px
   const maxTilt = 8;
   targetHeadX = Math.max(-maxTilt, Math.min(maxTilt, dx * 0.04));
   targetHeadY = Math.max(-maxTilt, Math.min(maxTilt, dy * 0.04));
 
+  // Pupil direction
   const angle = Math.atan2(dy, dx);
   const travel = Math.min(dist / 80, 1) * maxPupil;
   const px = Math.cos(angle) * travel;
   const py = Math.sin(angle) * travel;
 
-  if(pupilL){ pupilL.setAttribute('cx', eyeLC.x + px); pupilL.setAttribute('cy', eyeLC.y + py); }
-  if(pupilR){ pupilR.setAttribute('cx', eyeRC.x + px); pupilR.setAttribute('cy', eyeRC.y + py); }
-  if(shineL){ shineL.setAttribute('cx', eyeLC.x + px + 2.5); shineL.setAttribute('cy', eyeLC.y + py - 2.5); }
-  if(shineR){ shineR.setAttribute('cx', eyeRC.x + px + 2.5); shineR.setAttribute('cy', eyeRC.y + py - 2.5); }
+  // Apply pupils
+  pupilL.setAttribute('cx', eyeLC.x + px);
+  pupilL.setAttribute('cy', eyeLC.y + py);
+  pupilR.setAttribute('cx', eyeRC.x + px);
+  pupilR.setAttribute('cy', eyeRC.y + py);
+  shineL.setAttribute('cx', eyeLC.x + px + 2.5);
+  shineL.setAttribute('cy', eyeLC.y + py - 2.5);
+  shineR.setAttribute('cx', eyeRC.x + px + 2.5);
+  shineR.setAttribute('cy', eyeRC.y + py - 2.5);
 
+  // Smile more when cursor is close
   const smile = Math.max(0, 1 - dist/400);
   const smileY = 90 + smile * 6;
-  if(mouth) mouth.setAttribute('d', `M44 82 Q55 ${smileY} 66 82`);
+  mouth.setAttribute('d', `M44 82 Q55 ${smileY} 66 82`);
 }
 
 function animateHead() {
   currentHeadX += (targetHeadX - currentHeadX) * 0.08;
   currentHeadY += (targetHeadY - currentHeadY) * 0.08;
-  if(head) head.style.transform = `translateX(calc(-50% + ${currentHeadX}px)) translateY(${currentHeadY}px)`;
+  head.style.transform = `translateX(calc(-50% + ${currentHeadX}px)) translateY(${currentHeadY}px)`;
   raf = requestAnimationFrame(animateHead);
 }
 animateHead();
 
+// Mouse
 document.addEventListener('mousemove', e => moveMascot(e.clientX, e.clientY));
-document.addEventListener('touchstart', e => {
-  const t = e.touches[0];
-  moveMascot(t.clientX, t.clientY);
-}, {passive:true});
+
+// Touch
 document.addEventListener('touchmove', e => {
   const t = e.touches[0];
   moveMascot(t.clientX, t.clientY);
 }, {passive:true});
 
+// Idle — eyes look around randomly
 let idleTimer;
 function startIdle() {
   idleTimer = setInterval(() => {
@@ -542,26 +613,12 @@ startIdle();
 
 // ── TABS ──
 function switchTab(id, btn) {
-  // Hide all panels
-  document.querySelectorAll('.panel').forEach(p => { 
-    p.classList.remove('active'); 
-    p.style.display='none'; 
-  });
-  // Deactivate all tabs
+  document.querySelectorAll('.panel').forEach(p => { p.classList.remove('active'); p.style.display='none'; });
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  
-  // Activate clicked tab
   btn.classList.add('active');
-  
-  // Show target panel
   const p = document.getElementById('p-'+id);
-  if(p){
-    p.style.display = 'block';
-    // Small delay to trigger CSS animation
-    setTimeout(() => {
-        p.classList.add('active');
-    }, 20);
-  }
+  p.style.display = 'block';
+  requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('active')));
 }
 
 // ── HELPERS ──
@@ -594,10 +651,72 @@ function dlDat(){const ext={JSON:'json',CSV:'csv',XML:'xml',TSV:'tsv'}[datFmt]||
 function cvtUrl(){const inp=document.getElementById('url-in').value.trim();if(!inp){showErr('url-err','الرجاء إدخال رابط');return;}hideErr('url-err');const fmt=getFmt('url-fmts');const qw=document.getElementById('qr-wrap'),uo=document.getElementById('url-out'),qd=document.getElementById('qr-dl');qw.style.display='none';uo.style.display='none';qd.style.display='none';if(fmt==='QR Code'){qw.style.display='block';qw.innerHTML='';try{new QRCode(qw,{text:inp,width:180,height:180,colorDark:'#0D1B3E',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.H});qd.style.display='flex';}catch{showErr('url-err','خطأ في توليد QR');return;}}else{let r='';if(fmt==='Base64')r=btoa(unescape(encodeURIComponent(inp)));else if(fmt==='URL Encode')r=encodeURIComponent(inp);else if(fmt==='URL Decode')try{r=decodeURIComponent(inp);}catch{r=unescape(inp);}uo.textContent=r;uo.style.display='block';}showRes('url-res');}
 function dlQR(){const c=document.querySelector('#qr-wrap canvas');if(!c)return;const a=document.createElement('a');a.href=c.toDataURL();a.download='qrcode.png';a.click();}
 
-// CODE
-let codFmt='HTML',codRes='';
-function cvtCod(){const inp=document.getElementById('cod-in').value;if(!inp.trim()){showErr('cod-err','الرجاء إدخال كود');return;}hideErr('cod-err');codFmt=getFmt('cod-fmts');codRes=inp;document.getElementById('cod-out').textContent=inp.slice(0,600)+(inp.length>600?'\n...':'');showRes('cod-res');}
-function dlCod(){const ext={HTML:'html',CSS:'css',JS:'js',Python:'py',JSON:'json',TXT:'txt'}[codFmt]||'txt';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([codRes],{type:'text/plain'}));a.download='code.'+ext;a.click();}
+// API KEY
+function saveKey() {
+  const key = document.getElementById('apiKeyInput').value.trim();
+  if (!key) return;
+  localStorage.setItem('cvt_api_key', key);
+  document.getElementById('keyStatus').style.display = 'block';
+  setTimeout(() => document.getElementById('keyStatus').style.display = 'none', 2000);
+}
+// Load saved key
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('cvt_api_key');
+  if (saved) document.getElementById('apiKeyInput').value = saved;
+});
+
+// CODE — AI powered
+let codRes = '', codFmt = 'js';
+async function cvtCod() {
+  const code = document.getElementById('cod-in').value.trim();
+  if (!code) { showErr('cod-err', 'الرجاء إدخال كود'); return; }
+  const apiKey = localStorage.getItem('cvt_api_key') || document.getElementById('apiKeyInput').value.trim();
+  if (!apiKey) { showErr('cod-err', 'الرجاء إدخال مفتاح API أولاً'); return; }
+  hideErr('cod-err');
+  const fromLang = getFmt('cod-from');
+  const toLang = getFmt('cod-to');
+  if (fromLang === toLang) { showErr('cod-err', 'اختر لغتين مختلفتين'); return; }
+
+  const loading = document.getElementById('cod-loading');
+  const output = document.getElementById('cod-out');
+  output.textContent = '';
+  loading.style.display = 'block';
+  document.getElementById('cod-res').classList.add('show');
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 2000,
+        messages: [{
+          role: 'user',
+          content: `Convert this ${fromLang} code to ${toLang}. Return ONLY the converted code, no explanation, no markdown backticks.\n\n${code}`
+        }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    const result = data.content[0].text;
+    codRes = result;
+    const extMap = { Python:'py', JavaScript:'js', TypeScript:'ts', Java:'java', 'C++':'cpp', 'C#':'cs', PHP:'php', Go:'go', Rust:'rs', Swift:'swift', Kotlin:'kt' };
+    codFmt = extMap[toLang] || 'txt';
+    output.textContent = result;
+  } catch(e) {
+    showErr('cod-err', 'خطأ: ' + (e.message || 'تحقق من المفتاح'));
+    document.getElementById('cod-res').classList.remove('show');
+  } finally {
+    loading.style.display = 'none';
+  }
+}
+function dlCod() {
+  if (!codRes) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([codRes], {type:'text/plain'}));
+  a.download = 'converted.' + codFmt;
+  a.click();
+}
 
 // COLOR
 function parseClr(s){s=s.trim();let r,g,b;if(s.startsWith('#')){const h=s.slice(1);r=parseInt(h.slice(0,2),16);g=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16);}else if(s.startsWith('rgb')){const m=s.match(/(\d+),\s*(\d+),\s*(\d+)/);if(m){r=+m[1];g=+m[2];b=+m[3];}}else if(s.startsWith('hsl')){const m=s.match(/(\d+),\s*(\d+)%?,\s*(\d+)%?/);if(m){[r,g,b]=hsl2rgb(+m[1]/360,+m[2]/100,+m[3]/100);}}return isNaN(r)?null:{r,g,b};}
@@ -609,14 +728,193 @@ function cvtClr(){const inp=document.getElementById('clr-in').value;if(!inp.trim
 
 // DRAG & DROP
 const dz=document.getElementById('img-drop');
-if(dz){
-  dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag-over');});
-  dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
-  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){const inp=document.getElementById('img-file');const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;handleImg(inp);}});
-}
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag-over');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f&&f.type.startsWith('image/')){const inp=document.getElementById('img-file');const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;handleImg(inp);}});
 
 // Init
 document.querySelectorAll('.panel:not(.active)').forEach(p=>p.style.display='none');
+
+// ── ADMIN ──
+let adminOpen = false;
+let usageCount = parseInt(localStorage.getItem('cvt_usage') || '0');
+
+function openAdmin() {
+  const pass = prompt('🔐 كلمة مرور الأدمن:');
+  const savedPass = localStorage.getItem('cvt_admin_pass') || '197961';
+  if (pass !== savedPass) { alert('❌ كلمة مرور خاطئة'); return; }
+  document.getElementById('admin-panel').style.display = 'flex';
+  loadAdminData();
+}
+
+function closeAdmin() {
+  document.getElementById('admin-panel').style.display = 'none';
+}
+
+function loadAdminData() {
+  const key = localStorage.getItem('cvt_api_key') || '';
+  document.getElementById('adm-key').value = key;
+  document.getElementById('adm-usage').textContent = localStorage.getItem('cvt_usage') || '0';
+  document.getElementById('adm-announce').value = localStorage.getItem('cvt_announce') || '';
+  document.getElementById('adm-accent').value = localStorage.getItem('cvt_accent') || '#4361EE';
+  document.getElementById('adm-title').value = localStorage.getItem('cvt_title') || 'Converter';
+  document.getElementById('adm-pass').value = localStorage.getItem('cvt_admin_pass') || 'admin123';
+
+  // Load section states
+  ['img','txt','dat','url','cod','clr'].forEach(id => {
+    const disabled = localStorage.getItem('cvt_dis_'+id) === '1';
+    document.getElementById('toggle-'+id).checked = !disabled;
+  });
+}
+
+function saveAdmin() {
+  // API Key
+  const key = document.getElementById('adm-key').value.trim();
+  if (key) { localStorage.setItem('cvt_api_key', key); document.getElementById('apiKeyInput').value = key; }
+
+  // Announcement
+  const ann = document.getElementById('adm-announce').value.trim();
+  localStorage.setItem('cvt_announce', ann);
+  const annBar = document.getElementById('announce-bar');
+  if (ann) { annBar.textContent = ann; annBar.style.display = 'block'; }
+  else annBar.style.display = 'none';
+
+  // Accent color
+  const accent = document.getElementById('adm-accent').value;
+  localStorage.setItem('cvt_accent', accent);
+  document.documentElement.style.setProperty('--accent', accent);
+
+  // Title
+  const title = document.getElementById('adm-title').value.trim();
+  if (title) { localStorage.setItem('cvt_title', title); document.querySelector('h1').innerHTML = title.slice(0,-2) + '<span class="grad">' + title.slice(-2) + '</span>'; }
+
+  // Password
+  const pass = document.getElementById('adm-pass').value.trim();
+  if (pass) localStorage.setItem('cvt_admin_pass', pass);
+
+  // Sections toggle
+  ['img','txt','dat','url','cod','clr'].forEach(id => {
+    const enabled = document.getElementById('toggle-'+id).checked;
+    localStorage.setItem('cvt_dis_'+id, enabled ? '0' : '1');
+    const tab = document.querySelector(`.tab[onclick*="'${id}'"]`);
+    if (tab) tab.style.display = enabled ? '' : 'none';
+  });
+
+  alert('✅ تم الحفظ!');
+  closeAdmin();
+}
+
+function resetUsage() {
+  localStorage.setItem('cvt_usage', '0');
+  document.getElementById('adm-usage').textContent = '0';
+}
+
+// Track usage
+const origCvtImg = window.cvtImg;
+function trackUsage() { let c = parseInt(localStorage.getItem('cvt_usage')||'0'); localStorage.setItem('cvt_usage', ++c); }
+
+// Apply saved settings on load
+window.addEventListener('load', () => {
+  const accent = localStorage.getItem('cvt_accent');
+  if (accent) document.documentElement.style.setProperty('--accent', accent);
+  const ann = localStorage.getItem('cvt_announce');
+  if (ann) { document.getElementById('announce-bar').textContent = ann; document.getElementById('announce-bar').style.display = 'block'; }
+  ['img','txt','dat','url','cod','clr'].forEach(id => {
+    if (localStorage.getItem('cvt_dis_'+id) === '1') {
+      const tab = document.querySelector(`.tab[onclick*="'${id}'"]`);
+      if (tab) tab.style.display = 'none';
+    }
+  });
+});
+
+// Secret admin trigger — triple click on copyright year
+let secretClicks = 0;
+document.getElementById('secret-trigger').addEventListener('click', () => {
+  secretClicks++;
+  if (secretClicks >= 5) { secretClicks = 0; openAdmin(); }
+  setTimeout(() => secretClicks = 0, 3000);
+});
 </script>
+
+<!-- ANNOUNCE BAR -->
+<div id="announce-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:999;background:linear-gradient(135deg,var(--accent),var(--accent2));color:white;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;font-family:'IBM Plex Sans Arabic',sans-serif;"></div>
+
+<!-- ADMIN PANEL -->
+<div id="admin-panel" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(13,27,62,0.7);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:20px;">
+  <div style="background:white;border-radius:24px;width:100%;max-width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 40px 80px rgba(0,0,0,0.3);">
+    <!-- Admin Header -->
+    <div style="background:linear-gradient(135deg,var(--accent),var(--accent2));padding:24px 28px;border-radius:24px 24px 0 0;display:flex;align-items:center;justify-content:space-between;">
+      <div>
+        <div style="font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:white;">⚙️ لوحة التحكم</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.7);margin-top:2px;">Admin Dashboard</div>
+      </div>
+      <button onclick="closeAdmin()" style="width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,0.2);color:white;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">×</button>
+    </div>
+
+    <div style="padding:24px 28px;display:flex;flex-direction:column;gap:20px;">
+
+      <!-- Stats -->
+      <div style="background:#F7F9FF;border-radius:14px;padding:16px 20px;">
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">📊 إحصائيات</div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <div style="background:white;border-radius:10px;padding:12px 18px;border:1px solid var(--border);text-align:center;flex:1;">
+            <div style="font-family:'Sora',sans-serif;font-size:28px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;" id="adm-usage">0</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:2px;">عملية تحويل</div>
+          </div>
+        </div>
+        <button onclick="resetUsage()" style="margin-top:10px;padding:7px 14px;background:rgba(220,38,38,0.08);border:1px solid rgba(220,38,38,0.2);border-radius:8px;color:#DC2626;font-size:12px;font-weight:600;cursor:pointer;font-family:'IBM Plex Sans Arabic',sans-serif;">إعادة تصفير</button>
+      </div>
+
+      <!-- API Key -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🔑 مفتاح API</div>
+        <input type="password" id="adm-key" placeholder="sk-ant-..." style="width:100%;background:#F7F9FF;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;outline:none;direction:ltr;font-family:monospace;">
+      </div>
+
+      <!-- Announcement -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">📢 رسالة إعلانية</div>
+        <input type="text" id="adm-announce" placeholder="اكتب رسالة تظهر للمستخدمين..." style="width:100%;background:#F7F9FF;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;outline:none;font-family:'IBM Plex Sans Arabic',sans-serif;">
+      </div>
+
+      <!-- Sections Toggle -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;">🚫 تفعيل/تعطيل الأقسام</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${[['img','🖼️ صور'],['txt','📄 نصوص'],['dat','📊 بيانات'],['url','🔗 روابط'],['cod','💻 أكواد'],['clr','🎨 ألوان']].map(([id,label])=>`
+          <label style="display:flex;align-items:center;justify-content:space-between;background:#F7F9FF;border-radius:10px;padding:10px 14px;cursor:pointer;">
+            <span style="font-size:14px;font-weight:600;">${label}</span>
+            <input type="checkbox" id="toggle-${id}" checked style="width:18px;height:18px;cursor:pointer;">
+          </label>`).join('')}
+        </div>
+      </div>
+
+      <!-- Accent Color -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🎨 لون الموقع</div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <input type="color" id="adm-accent" value="#4361EE" style="width:48px;height:48px;border:none;border-radius:10px;cursor:pointer;padding:2px;">
+          <span style="font-size:13px;color:var(--muted);">اختر اللون الرئيسي للموقع</span>
+        </div>
+      </div>
+
+      <!-- Title -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">✏️ اسم الموقع</div>
+        <input type="text" id="adm-title" placeholder="Converter" style="width:100%;background:#F7F9FF;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;outline:none;font-family:'Sora',sans-serif;">
+      </div>
+
+      <!-- Password -->
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">🔐 كلمة مرور الأدمن</div>
+        <input type="text" id="adm-pass" style="width:100%;background:#F7F9FF;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-size:13px;outline:none;direction:ltr;">
+      </div>
+
+      <!-- Save -->
+      <button onclick="saveAdmin()" style="padding:15px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:12px;color:white;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(67,97,238,0.3);">حفظ التغييرات ✦</button>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
