@@ -283,12 +283,12 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
   <div style="background:white;border:1px solid var(--border);border-radius:18px;padding:20px 24px;box-shadow:var(--cs);">
     <div style="font-family:'Sora',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px;">🔑 مفتاح Claude API</div>
     <div style="display:flex;gap:8px;align-items:center;">
-      <input type="password" id="apiKeyInput" placeholder="أدخل مفتاح API هنا..." style="flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;outline:none;direction:ltr;">
+      <input type="password" id="apiKeyInput" placeholder="sk-... أدخل مفتاح OpenAI هنا" style="flex:1;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;color:var(--text);font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;outline:none;direction:ltr;">
       <button onclick="saveKey()" style="padding:11px 18px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;color:white;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">حفظ</button>
     </div>
     <div style="margin-top:10px;font-size:12px;color:var(--muted);">
       لا تمتلك مفتاحاً؟
-      <a href="https://console.anthropic.com" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">احصل على مفتاح التحويل →</a>
+      <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none;">احصل على مفتاح التحويل →</a>
     </div>
     <div id="keyStatus" style="display:none;margin-top:8px;font-size:12px;color:var(--accent3);font-weight:600;">✓ تم حفظ المفتاح</div>
   </div>
@@ -669,11 +669,11 @@ async function cvtCod() {
   document.getElementById('cod-res').classList.add('show');
 
   try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
+    const res = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey },
       body: JSON.stringify({
-        model: 'claude-sonnet-4-6',
+        model: 'gpt-4o-mini',
         max_tokens: 2000,
         messages: [{
           role: 'user',
@@ -683,7 +683,7 @@ async function cvtCod() {
     });
     const data = await res.json();
     if (data.error) throw new Error(data.error.message);
-    const result = data.content[0].text;
+    const result = data.choices[0].message.content;
     codRes = result;
     const extMap = { Python:'py', JavaScript:'js', TypeScript:'ts', Java:'java', 'C++':'cpp', 'C#':'cs', PHP:'php', Go:'go', Rust:'rs', Swift:'swift', Kotlin:'kt' };
     codFmt = extMap[toLang] || 'txt';
