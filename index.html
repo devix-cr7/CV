@@ -443,24 +443,10 @@ footer a{color:var(--accent);text-decoration:none;font-weight:600;}
       </div>
       <div class="ta-wrap show" style="margin-top:24px;"><textarea id="cod-in" placeholder="الصق الكود هنا..." style="font-family:monospace;direction:ltr;text-align:left;min-height:160px;"></textarea></div>
       <div class="fmt-section" style="padding-top:0;">
-        <div class="fmt-label">من</div>
-        <div class="fmt-grid" id="cod-from">
-          <button class="fmt-btn sel" onclick="selFmt(this)">Python</button>
-          <button class="fmt-btn" onclick="selFmt(this)">JavaScript</button>
-          <button class="fmt-btn" onclick="selFmt(this)">TypeScript</button>
-          <button class="fmt-btn" onclick="selFmt(this)">Java</button>
-          <button class="fmt-btn" onclick="selFmt(this)">C++</button>
-          <button class="fmt-btn" onclick="selFmt(this)">C#</button>
-          <button class="fmt-btn" onclick="selFmt(this)">PHP</button>
-          <button class="fmt-btn" onclick="selFmt(this)">Go</button>
-          <button class="fmt-btn" onclick="selFmt(this)">Rust</button>
-          <button class="fmt-btn" onclick="selFmt(this)">Swift</button>
-          <button class="fmt-btn" onclick="selFmt(this)">Kotlin</button>
-        </div>
-        <div class="fmt-label" style="margin-top:14px;">إلى</div>
+        <div class="fmt-label">تحويل إلى</div>
         <div class="fmt-grid" id="cod-to">
-          <button class="fmt-btn" onclick="selFmt(this)">Python</button>
           <button class="fmt-btn sel" onclick="selFmt(this)">JavaScript</button>
+          <button class="fmt-btn" onclick="selFmt(this)">Python</button>
           <button class="fmt-btn" onclick="selFmt(this)">TypeScript</button>
           <button class="fmt-btn" onclick="selFmt(this)">Java</button>
           <button class="fmt-btn" onclick="selFmt(this)">C++</button>
@@ -673,9 +659,8 @@ async function cvtCod() {
   const apiKey = localStorage.getItem('cvt_api_key') || document.getElementById('apiKeyInput').value.trim();
   if (!apiKey) { showErr('cod-err', 'الرجاء إدخال مفتاح API أولاً'); return; }
   hideErr('cod-err');
-  const fromLang = getFmt('cod-from');
+  const fromLang = 'auto';
   const toLang = getFmt('cod-to');
-  if (fromLang === toLang) { showErr('cod-err', 'اختر لغتين مختلفتين'); return; }
 
   const loading = document.getElementById('cod-loading');
   const output = document.getElementById('cod-out');
@@ -692,7 +677,7 @@ async function cvtCod() {
         max_tokens: 2000,
         messages: [{
           role: 'user',
-          content: `Convert this ${fromLang} code to ${toLang}. Return ONLY the converted code, no explanation, no markdown backticks.\n\n${code}`
+          content: `Convert this code to ${toLang}. Auto-detect the source language. Return ONLY the converted code, no explanation, no markdown backticks.\n\n${code}`
         }]
       })
     });
